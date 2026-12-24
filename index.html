@@ -5512,5 +5512,17 @@ function olStart(size) {
     window.sndEnd = w => snds(tMode === 'online' && ol && document.querySelector('.winner-cell') ? tTurn === ol.me : w);
 })();
 </script>
+<script>
+// ===== offline support (new code only) =====
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+(() => { const ready = window.olReady; window.olReady = async () => { if (navigator.onLine === false) { olSay('Internet चालू करें'); return false; } return ready(); }; })();
+// no need to close or reopen: when the internet comes back, the pressed online option continues by itself
+(() => {
+    let wait = null;
+    ['olRandom', 'olCreate', 'olJoin'].forEach(n => { const f = window[n]; window[n] = () => { wait = navigator.onLine === false ? window[n] : null; return f(); }; });
+    ['olClose', 'olOpen', 'olView'].forEach(n => { const f = window[n]; window[n] = a => { wait = null; return f(a); }; });
+    window.addEventListener('online', () => { const f = wait; wait = null; if (f && document.getElementById('olOv').style.display === 'flex') f(); });
+})();
+</script>
 </body>
 </html>
