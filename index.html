@@ -5374,17 +5374,26 @@ requestAnimationFrame(waitStable);setTimeout(boot,1000);
 <div id="olMsg"></div></div></div>
 <script>
 // ===== Firebase config: अपनी values यहाँ डालें =====
-const OL_CFG = { apiKey: "", authDomain: "", databaseURL: "", projectId: "", appId: "" };
+const OL_CFG = {
+  apiKey: "AIzaSyAM9EKG8NsJhHQqgDBsMhrVXmRim52H434",
+  authDomain: "mini-tic-tac-toe-online.firebaseapp.com",
+  databaseURL: "https://mini-tic-tac-toe-online-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "mini-tic-tac-toe-online",
+  storageBucket: "mini-tic-tac-toe-online.firebasestorage.app",
+  messagingSenderId: "202216450676",
+  appId: "1:202216450676:web:8f94c5173ee6a1f2177f21",
+  measurementId: "G-GYLS7MQHMQ"
+};
 
-let ol = null, olDb = null, olJob = 0, olStarting = false;
+let ol = null, olUid = '', olDb = null, olJob = 0, olStarting = false;
 const $o = id => document.getElementById(id), olSay = t => { $o('olMsg').textContent = t; };
 function olView(room) { $o('olA').style.display = room ? 'none' : ''; $o('olB').style.display = room ? '' : 'none'; $o('olT').textContent = room ? 'Room' : 'Online Match'; olSay(''); }
 function olOpen() { snd('menuOpen'); olDrop(); $o('olCode').textContent = ''; $o('olIn').value = ''; olView(0); $o('olOv').style.display = 'flex'; }
 function olClose() { olDrop(); $o('olOv').style.display = 'none'; }
 function olDrop() {                       // leave the current room / queue
     olJob++; const o = ol; ol = null; if (!o) return;
-    o.ref.off(); o.ref.onDisconnect().cancel();
-    if (o.q) { o.q.onDisconnect().cancel(); o.q.transaction(v => v === o.code ? null : v); }
+    o.cn && o.cn(); o.ref.off(); o.ref.onDisconnect().cancel();
+    if (o.q) { o.q.onDisconnect().cancel(); o.q.transaction(v => v === o.code ? null : undefined); }
     o.ref.child('left').set(true);
 }
 function olScript(n) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-' + n + '-compat.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.appendChild(s); }); }
@@ -5394,16 +5403,20 @@ async function olReady() {
         if (!window.firebase) await olScript('app');
         if (!firebase.database) await olScript('database');
         if (!firebase.apps.length) firebase.initializeApp(OL_CFG);
-        olDb = firebase.database(); return true;
+        if (!firebase.auth) await olScript('auth');
+        olDb = firebase.database();
+        try { olUid = (firebase.auth().currentUser || (await firebase.auth().signInAnonymously()).user).uid; }
+        catch (e) { console.error(e); olSay('Anonymous Sign-in चालू करें'); return false; }
+        return true;
     } catch (e) { olSay('Internet check करें'); return false; }
 }
 async function olNewRoom(job) {
     for (let k = 0; k < 5; k++) {
         const code = String(100000 + Math.random() * 900000 | 0), ref = olDb.ref('rooms/' + code);
-        const r = await ref.transaction(v => v === null ? { size: tIdx, round: 1, moves: '', guest: false, left: false } : undefined);
+        const r = await ref.transaction(v => v === null ? { size: tIdx, round: 1, moves: '', host: olUid, guest: '', left: false } : undefined);
         if (r.committed) {
             if (job !== olJob) { ref.remove(); return null; }
-            ref.onDisconnect().update({ left: true }); return { ref, code, me: 'X' };
+            return { ref, code, me: 'X' };
         }
     }
     throw new Error('room');
@@ -5419,7 +5432,7 @@ async function olCreate() {
 async function olEnter(code, job) {       // join as O; false if room is missing / full / closed
     const ref = olDb.ref('rooms/' + code), s = await ref.once('value'), v = s.val();
     if (!v || v.left || v.guest) return false;
-    const r = await ref.child('guest').transaction(g => g ? undefined : true);
+    const r = await ref.child('guest').transaction(g => g ? undefined : olUid);
     if (!r.committed || job !== olJob) return false;
     ref.onDisconnect().update({ left: true }); ol = { ref, code, me: 'O' }; olWatch(); return true;
 }
@@ -5439,12 +5452,17 @@ async function olRandom() {
             let other = null;
             const r = await q.transaction(v => { other = v; return v ? null : mine.code; });
             if (!r.committed) { mine.ref.remove(); continue; }
-            if (job !== olJob) { mine.ref.remove(); q.transaction(v => v === mine.code ? null : v); return; }
-            if (!other) { ol = mine; ol.q = q; q.onDisconnect().remove(); olWatch(); return; }
+            if (job !== olJob) { mine.ref.remove(); q.transaction(v => v === mine.code ? null : undefined); return; }
+            if (!other) { ol = mine; ol.q = q; olQueueKeep(mine); olWatch(); return; }
             mine.ref.onDisconnect().cancel(); mine.ref.remove();
             if (await olEnter(other, job)) return;
         }
     } catch (e) { olSay('Error, दोबारा करें'); }
+}
+function olQueueKeep(o) {                 // re-enter the queue after the phone reconnects
+    const c = olDb.ref('.info/connected');
+    const f = c.on('value', s => { if (s.val() && ol === o && o.q) { o.q.onDisconnect().remove(); o.q.transaction(v => v ? undefined : o.code); } });
+    o.cn = () => c.off('value', f);
 }
 function olWatch() {
     const o = ol; let round = 0, done = 0;
@@ -5452,16 +5470,23 @@ function olWatch() {
         const v = s.val(); if (ol !== o) return;
         if (!v || v.left) { const playing = round; olDrop(); if (playing) { openTTTMenu(); olOpen(); } olSay(playing ? 'Opponent चला गया' : 'Room बंद हो गया'); return; }
         if (!v.guest) return;
-        if (o.q) { o.q.onDisconnect().cancel(); o.q = null; }
+        if (o.q) { o.cn && o.cn(); o.q.onDisconnect().cancel(); o.q = null; }
+        if (!round) o.ref.onDisconnect().update({ left: true });
         if (v.round !== round) { round = v.round; done = 0; olStart(v.size); }
         const m = v.moves ? v.moves.split(',') : [];
         while (done < m.length) tMove(+m[done++]);
     }, () => olSay('Database rules check करें'));
 }
+function olScore() {
+    let el = $o('olSc'); const g = $o('tttActive'); if (!g || !ol) return;
+    if (!el) { el = document.createElement('div'); el.id = 'olSc'; el.style.cssText = 'text-align:center;color:#ffd36a;font-weight:800;margin:4px 0'; g.querySelector('.t-chips').after(el); }
+    el.textContent = 'YOU ' + ol.sc[0] + '  ·  DRAW ' + ol.sc[2] + '  ·  FRIEND ' + ol.sc[1];
+}
 function olStart(size) {
     $o('olOv').style.display = 'none'; tIdx = size; bsDraw();
     olStarting = true; initTTT('online'); olStarting = false;
     ['X', 'O'].forEach(p => { $o('ch' + p).querySelector('b').textContent = p === ol.me ? 'YOU' : 'FRIEND'; });
+    ol.sc = ol.sc || [0, 0, 0]; olScore();
 }
 (() => {
     const tap = window.tTap, hide = window.hideAll, again = window.rematch, snds = window.sndEnd;
@@ -5470,6 +5495,12 @@ function olStart(size) {
         if (!ol || i < 0 || tTurn !== ol.me || tBoard[i] !== '' || document.querySelector('.winner-cell')) return;
         const n = tBoard.filter(Boolean).length;
         ol.ref.child('moves').transaction(v => { const a = v ? v.split(',') : []; if (a.length !== n) return; a.push(i); return a.join(','); });
+    };
+    const mv = window.tMove;
+    window.tMove = i => {
+        const over = () => document.querySelector('.winner-cell') ? 1 : !tBoard.includes('') ? 2 : 0, was = over();
+        mv(i);
+        if (tMode === 'online' && ol && !was && over()) { ol.sc[over() === 2 ? 2 : tTurn === ol.me ? 0 : 1]++; olScore(); }
     };
     window.hideAll = () => { hide(); if (!olStarting && tMode === 'online') { olDrop(); tMode = ''; } };
     window.rematch = () => {
