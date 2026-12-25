@@ -1009,7 +1009,7 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
     const NX_DEBUG = true;       // true = FPS badge on the home screen, Block Stack and Knife Throw
     const NX_LOW_END = false;    // true = lightest graphics on every phone (hub, Knife Throw, Block Stack): lowest resolution, no glow / shadows / particles, still skins. false = automatic by phone
     const NX_SKINS = true;       // false = Knife Throw keeps the normal knife on every stage (no animated skins)
-    const NX_FPS_JS = "(function(){var d=document.createElement('div');d.id='nxFps';d.style.cssText='position:fixed;z-index:99999;display:none;pointer-events:none;width:58px;height:26px';d.innerHTML='<svg width=\"58\" height=\"26\" viewBox=\"0 0 116 52\" shape-rendering=\"geometricPrecision\"><rect x=\"1.5\" y=\"1.5\" width=\"113\" height=\"49\" rx=\"24.5\" fill=\"#071a45\" stroke=\"#24c6ff\" stroke-width=\"3\"/><g fill=\"#3ad4ff\"><rect x=\"17\" y=\"29\" width=\"8\" height=\"11\" rx=\"2\"/><rect x=\"29\" y=\"21\" width=\"8\" height=\"19\" rx=\"2\"/><rect x=\"41\" y=\"12\" width=\"8\" height=\"28\" rx=\"2\"/><\/g><text x=\"81\" y=\"30\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\" font-size=\"26\" font-weight=\"800\" fill=\"#fff\">--<\/text><text x=\"81\" y=\"45\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#ffd24a\">FPS<\/text><\/svg>';document.documentElement.appendChild(d);var rc=d.querySelector('rect'),bg=d.querySelector('g'),v=d.querySelector('text'),n=0,t=performance.now();function place(){try{var h=document.getElementById('nsHost'),m=document.getElementById('mainHub'),game=!!h&&h.className.indexOf('ns-pre')<0,home=!h&&!!m&&!m.classList.contains('hidden');if(document.getElementById('nxSplash')||(!game&&!home)){d.style.display='none';return}var top=14;if(game){var r=h.shadowRoot||h,k=r.querySelector('#sdots svg');if(r.querySelector('#backB')){top=36;var q=k&&k.getBoundingClientRect();if(q&&q.height)top=q.top+q.height*30/118-13}d.style.left='auto';d.style.right='6px'}else{d.style.right='auto';d.style.left='8px'}d.style.top=top+'px';d.style.display='block'}catch(e){d.style.display='none'}}setInterval(place,200);document.addEventListener('click',function(){setTimeout(place,30)},true);(function f(x){n++;if(x-t>=500){var F=Math.round(n*1000/(x-t));v.textContent=F;var C=F>=60?'#24c6ff':F>=40?'#ffd24a':F>=30?'#ff9a3a':'#ff4d5e';rc.setAttribute('stroke',C);bg.setAttribute('fill',C==='#24c6ff'?'#3ad4ff':C);n=0;t=x}requestAnimationFrame(f)})(t)})();";
+    const NX_FPS_JS = "(function(){var d=document.createElement('div');d.id='nxFps';d.style.cssText='position:fixed;z-index:99999;display:none;pointer-events:none;width:58px;height:26px';d.innerHTML='<svg width=\"58\" height=\"26\" viewBox=\"0 0 116 52\" shape-rendering=\"geometricPrecision\"><rect x=\"1.5\" y=\"1.5\" width=\"113\" height=\"49\" rx=\"24.5\" fill=\"#071a45\" stroke=\"#24c6ff\" stroke-width=\"3\"/><g fill=\"#fff\"><rect x=\"17\" y=\"29\" width=\"8\" height=\"11\" rx=\"2\"/><rect x=\"29\" y=\"21\" width=\"8\" height=\"19\" rx=\"2\"/><rect x=\"41\" y=\"12\" width=\"8\" height=\"28\" rx=\"2\"/><\/g><text x=\"81\" y=\"30\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\" font-size=\"26\" font-weight=\"800\" fill=\"#fff\">--<\/text><text x=\"81\" y=\"45\" text-anchor=\"middle\" font-family=\"system-ui,sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#ffd24a\">FPS<\/text><\/svg>';document.documentElement.appendChild(d);var rc=d.querySelector('rect'),bg=d.querySelector('g'),v=d.querySelector('text'),n=0,t=performance.now();function place(){try{var h=document.getElementById('nsHost'),m=document.getElementById('mainHub'),game=!!h&&h.className.indexOf('ns-pre')<0,home=!h&&!!m&&!m.classList.contains('hidden');if(document.getElementById('nxSplash')||(!h&&(document.getElementById('tttActive')||(document.getElementById('tttMenu')&&!document.getElementById('tttMenu').matches('.hidden,.warm'))))||(!game&&!home)){d.style.display='none';return}var top=14;if(game){var r=h.shadowRoot||h,k=r.querySelector('#sdots svg');if(r.querySelector('#backB')){top=36;var q=k&&k.getBoundingClientRect();if(q&&q.height)top=q.top+q.height*30/118-13}d.style.left='auto';d.style.right='6px'}else{d.style.right='auto';d.style.left='8px'}d.style.top=top+'px';d.style.display='block'}catch(e){d.style.display='none'}}setInterval(place,200);document.addEventListener('click',function(){setTimeout(place,30)},true);var on=0;function go(){if(on||d.style.display!=='block')return;on=1;n=0;t=performance.now();requestAnimationFrame(f)}function f(x){if(d.style.display!=='block'){on=0;return}n++;if(x-t>=500){var F=Math.round(n*1000/(x-t));v.textContent=F;var L=F>=50?3:F>=30?2:1,C=L===3?'#24c6ff':L===2?'#ffd24a':'#ff4d5e';rc.setAttribute('stroke',C);bg.setAttribute('fill',L===3?'#fff':C);for(var b=0;b<3;b++)bg.children[b].setAttribute('opacity',b<L?1:.18);n=0;t=x}requestAnimationFrame(f)}setInterval(go,200);go()})();";
     if (NX_DEBUG) { try { (new Function(NX_FPS_JS))(); } catch (e) { /* ignore */ } }
     const HS_KEY = 'hub_settings_v1';
     const hs = { snd: true, vib: true };                              // sound, vibration
@@ -1018,7 +1018,7 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
 
 
     // ---- VIBRATION: short, different feel per event. Uses the Android bridge window.NXVIB.vibrate(ms) when the app provides it, else navigator.vibrate ----
-    const VIB = { ox: 14, correct: 14, wrong: 50, victory: [40, 70, 40, 70, 60], festival: [40, 70, 40, 70, 60], over: 200, purchase: [25, 45, 25], coin: [30, 55, 30], spin: 30, click: 8, ui: 8, menuOpen: 10, menuClose: 8 };
+    const VIB = { ox: 28, correct: 25, wrong: 90, victory: [60, 60, 60, 60, 160], festival: [60, 60, 60, 60, 160], over: 250, purchase: [40, 45, 60], coin: [35, 50, 45], spin: 40, click: 18, ui: 18, menuOpen: 22, menuClose: 18 };
     let vibT = 0;
     function vib(p) {
         if (!hs.vib || !p) return;
@@ -1077,13 +1077,16 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
         x:    [[784, 0, .07, 'triangle', .13], [1046, .05, .08, 'triangle', .09]],
         o:    [[523, 0, .09, 'sine', .16], [392, .06, .1, 'sine', .11]],
         ok:   [[660, 0, .08, 'triangle', .13], [880, .07, .12, 'triangle', .13]],
-        bad:  [[200, 0, .2, 'square', .07, 110]],
+        bad:  [[220, 0, .2, 'triangle', .14, 130]],
         win:  [[523, 0, .12, 'triangle', .14], [659, .11, .12, 'triangle', .14], [784, .22, .12, 'triangle', .14], [1047, .33, .32, 'triangle', .14]],
         lose: [[392, 0, .16, 'triangle', .13], [330, .15, .16, 'triangle', .13], [262, .3, .3, 'triangle', .13]],
-        out:  [[240, 0, .38, 'sawtooth', .07, 90]]
+        out:  [[260, 0, .38, 'triangle', .14, 110]]
     };
-    let _ac = null;
+    let _ac = null, _bus = null;
+    function synthBus(ac) { if (!_bus) { try { _bus = ac.createDynamicsCompressor(); _bus.connect(ac.destination); } catch (e) { _bus = ac.destination; } } return _bus; }
+    let spTick = 0;
     function synth(name) {                          // the old built-in beeps: only used when a sound file cannot be loaded
+        if (name === 'spinfb') { clearInterval(spTick); spTick = setInterval(() => { if (!spBusy || document.hidden || !document.getElementById('spOv')) { clearInterval(spTick); return; } synth('tap'); }, 140); return; }
         const s = SFX[name]; if (!s) return;
         if (!hs.snd) return;
         try {
@@ -1098,7 +1101,7 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
                 g.gain.setValueAtTime(0.0001, t0);
                 g.gain.exponentialRampToValueAtTime(n[4], t0 + 0.012);
                 g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[2]);
-                o.connect(g); g.connect(ac.destination);
+                o.connect(g); g.connect(synthBus(ac));
                 o.start(t0); o.stop(t0 + n[2] + 0.03);
             }
         } catch (e) { /* sound problems never break the game */ }
@@ -1119,8 +1122,9 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
         menuClose: ['MenuClose.mp3', 1, 0], ui: ['UIButtonClick.wav', 1, 0], festival: ['FestivalVictory.mp3', 1, 1], spin: ['SpinWheel.wav', 1, 1],
         ox: ['OX_DRAW.mp3', 1, 0]                   // the sound of writing an X or an O (full volume; make the file itself louder if it is too quiet)
     };
-    const SND_FB = { purchase: 'win', click: 'tap', victory: 'win', coin: 'ok', wrong: 'bad', correct: 'ok', over: 'out', menuOpen: 'tap', menuClose: 'tap', ui: 'tap', festival: 'win', spin: null, ox: null };
+    const SND_FB = { purchase: 'win', click: 'tap', victory: 'win', coin: 'ok', wrong: 'bad', correct: 'ok', over: 'out', menuOpen: 'tap', menuClose: 'tap', ui: 'tap', festival: 'win', spin: 'spinfb', ox: null };
     const SND_PRIO = { click: 1, ui: 2, menuOpen: 3, menuClose: 3 };   // click-type sounds never stack: within 120 ms only the strongest one plays
+    const SND_TWIN = { ui: 1, click: 1, ox: 1, correct: 1 };          // quick repeating sounds get a second player
     const sndE = {};                                                    // id -> { a: the one Audio element of that sound, dead: file missing, on: playing, t: last start }
     let sndSeq = 0, sndCl = { t: -1e9, p: 0, id: '' }, sndRepT = 0, sndIv = 0;
     function sndMake(id) {                                              // each sound has exactly ONE Audio element, created once and reused (no duplicate instances)
@@ -1131,6 +1135,8 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
             a.addEventListener('error', () => sndDead(id));
             a.addEventListener('ended', () => { if (e.on && d[2] && hs.snd) { try { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => { e.on = 0; }); } catch (x) { e.on = 0; } } else e.on = 0; });   // safety net: a looping sound that ends while its screen is open starts again
             a.src = SND_BASE + d[0]; e.a = a;
+            if (!d[2]) a.addEventListener('ended', () => { try { a.currentTime = 0; } catch (x) { /* ignore */ } });      // rewound early, so the next play starts clean
+            if (SND_TWIN[id]) { const b = new Audio(); b.preload = 'auto'; b.volume = d[1]; b.addEventListener('ended', () => { try { b.currentTime = 0; } catch (x) { /* ignore */ } }); b.src = a.src; e.b = b; }
         } catch (x) { sndDead(id); }
         return e;
     }
@@ -1151,12 +1157,14 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
         const d = SND[id]; if (!d) return false;
         const now = performance.now(), pr = SND_PRIO[id];
         if (pr) { if (now - sndCl.t < 120 && id !== sndCl.id) { if (pr <= sndCl.p) return false; sndStop(sndCl.id); } sndCl = { t: now, p: pr, id: id }; }
-        const e = sndMake(id), a = e.a;
+        const e = sndMake(id);
         if (e.on && now - e.t < 80) return false;                       // the same event never triggers the same sound twice
         sndSeq++;
+        if (e.b && e.a && !e.a.paused && !e.a.ended) { const x = e.a; e.a = e.b; e.b = x; sndFade(x, d[1]); }      // the old one fades out, the free one plays
+        const a = e.a;
         if (e.dead || !a) { const f = fb || SND_FB[id]; if (f) synth(f); return false; }
         try {
-            a.loop = !!d[2]; if (a.currentTime > 0.001) a.currentTime = 0;
+            clearInterval(a.nxF); a.volume = d[1]; a.loop = !!d[2]; if (a.currentTime > 0.001) a.currentTime = 0;
             e.on = 1; e.t = now; const k = e.k = (e.k || 0) + 1;
             const start = () => {
                 if (e.k !== k || !e.on) return;
@@ -1167,9 +1175,13 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
             return true;
         } catch (x) { e.on = 0; return false; }
     }
+    function sndFade(a, vol) {                                         // a cut in the middle of a wave clicks; fade out in a few steps instead
+        clearInterval(a.nxF); if (a.paused) return;
+        let n = 4; a.nxF = setInterval(() => { n--; try { a.volume = vol * n / 4; if (n <= 0) { clearInterval(a.nxF); a.pause(); a.currentTime = 0; a.volume = vol; } } catch (x) { clearInterval(a.nxF); } }, 12);
+    }
     function sndStop(id) {
-        const e = sndE[id]; if (!e) return; e.on = 0; const a = e.a; if (!a) return;
-        try { a.loop = false; a.pause(); if (a.currentTime) a.currentTime = 0; } catch (x) { /* ignore */ }
+        const e = sndE[id]; if (!e) return; e.on = 0;
+        [e.a, e.b].forEach(a => { if (!a) return; try { a.loop = false; if (document.hidden) { a.pause(); a.currentTime = 0; } else sndFade(a, SND[id][1]); } catch (x) { /* ignore */ } });
     }
     function sndStopAll() { Object.keys(sndE).forEach(sndStop); }
     const SND_OK = {                                                    // a looping sound plays only while its own screen is really there
@@ -1187,12 +1199,12 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
     function sndEnd(win) { if (tMode === 'lvl') return; snd(win ? 'victory' : 'over', win ? 'win' : 'lose'); }   // AI / 2-player result sounds (Level Mode picks its own on the result sheet)
     const PLAY_EV = { tap: 'ui', ok: 'ui' };                           // the old sound names, so every existing call keeps working
     function play(name) { if (name === 'x' || name === 'o') { snd('ox', name); return; } const ev = PLAY_EV[name]; if (ev) snd(ev, name); }   // writing X / O plays OX_DRAW.mp3 (if that file is missing, the old built-in beep plays instead)
-    document.addEventListener('visibilitychange', () => { if (document.hidden) sndStopAll(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { sndStopAll(); try { if (_ac) _ac.suspend(); } catch (e) { /* ignore */ } } else { try { if (_ac) _ac.resume(); } catch (e) { /* ignore */ } } });
     window.addEventListener('pagehide', sndStopAll);
     document.addEventListener('click', e => {                           // any button that makes no sound of its own gets the normal UI click
         const t = e.target && e.target.closest ? e.target.closest('button, .visual-card, .nx-rb') : null;
         if (!t || t.disabled || t.getAttribute('aria-disabled') === 'true' || t.closest('.cell, .color-box, .lv-tile')) return;
-        const q = sndSeq; setTimeout(() => { if (sndSeq === q && sndE.ui && !sndE.ui.dead) snd('ui'); }, 0);
+        const q = sndSeq; setTimeout(() => { if (sndSeq === q) snd('ui'); }, 0);
     }, true);
 
     // pStreak = levels won in a row without OUT, bestStreak = personal record
@@ -1723,11 +1735,20 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
         try { if (window.NXAD && typeof window.NXAD.showAd === 'function') return 'android'; } catch (e) { /* ignore */ }
         return /android_asset/.test(String(location.href)) ? 'none' : 'test';
     }
-    function adOn() { const m = adMode(); return m === 'android' || m === 'test'; }
+    function adOn() { return window.NX_ADS_MODE !== 'off' && window.NX_ADS_MODE !== 'none'; }      // the buttons stay on screen; grey until a video is ready
     function adReady() {
-        const m = adMode(); if (m === 'test') return true; if (m !== 'android') return false;
+        if (navigator.onLine === false) return false; const m = adMode(); if (m === 'test') return true; if (m !== 'android') return false;
         try { return typeof window.NXAD.isReady === 'function' ? !!window.NXAD.isReady() : true; } catch (e) { return true; }
     }
+    let adLoadAt = 0;
+    function adSync() {                                                // colour = video ready, grey = not ready / no internet
+        let ok = false; try { ok = adReady(); } catch (e) { /* ignore */ }
+        if (document.body.classList.contains('ad-wait') === ok) { document.body.classList.toggle('ad-wait', !ok); if (typeof tPwRefresh === 'function') try { tPwRefresh(); } catch (e) { /* ignore */ } }
+        const h = document.getElementById('nsHost'); if (h) { if (ok) h.removeAttribute('data-adwait'); else h.setAttribute('data-adwait', ''); }
+        if (!ok && navigator.onLine !== false && !adBusy && Date.now() - adLoadAt > 15000) { adLoadAt = Date.now(); try { if (adMode() === 'android' && typeof window.NXAD.load === 'function') window.NXAD.load(); } catch (e) { /* ignore */ } }
+    }
+    setInterval(() => { if (!document.hidden) adSync(); }, 1000);
+    window.addEventListener('online', adSync); window.addEventListener('offline', adSync); setTimeout(adSync, 0);
     function adLeft() { adDay(); return Math.max(0, AD_DAY - adSt.n); }
     function adCan(place) { if (!adOn() || !adLeft()) return false; return !(AD_CAP[place] && adSt[place] >= AD_CAP[place]); }
     function adOverlay(mode) {                                         // dark cover while a video is on: nothing else can be tapped
@@ -1744,7 +1765,7 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
         if (!adOn()) { tToast('Video ad is not connected in this app yet'); return false; }
         if (!adCan(place)) { tToast(adLeft() ? 'No more videos here today — come back tomorrow' : 'Daily video limit reached — come back tomorrow'); return false; }
         const m = adMode();
-        if (!adReady()) { if (m === 'android') { try { if (typeof window.NXAD.load === 'function') window.NXAD.load(); } catch (e) { /* ignore */ } } tToast('Video not ready — try again in a moment'); return false; }
+        if (!adReady()) { if (m === 'android') { try { if (typeof window.NXAD.load === 'function') window.NXAD.load(); } catch (e) { /* ignore */ } } tToast(navigator.onLine === false ? 'Please turn on the internet' : 'Video not ready — try again in a moment'); return false; }
         const req = { id: ++adSeq, place: place, cb: cb, fail: onFail, st: 0, paid: 0, tm: 0, tx: 0 };
         adBusy = 1; adReq = req; adLate = null;
         sndStopAll(); adOverlay(m === 'test' ? 'test' : 'load');
@@ -2009,13 +2030,13 @@ body, button, .cell { text-rendering: geometricPrecision; -webkit-font-smoothing
         '<circle cx="110" cy="110" r="4.5" fill="#f1d58f"/><circle cx="220" cy="110" r="4.5" fill="#f1d58f"/><circle cx="110" cy="220" r="4.5" fill="#f1d58f"/><circle cx="220" cy="220" r="4.5" fill="#f1d58f"/>';
 
     // ---- board sizes: 3x3 (3 in a row), 6x6 (4 in a row), 10x10 (5 in a row) ----
-    const T_SIZES = [{ n: 3, k: 3, tag: 'Small' }, { n: 6, k: 4, tag: 'Medium' }, { n: 10, k: 5, tag: 'Large' }, { n: 8, k: 5, tag: 'Big' }];
+    const T_SIZES = [{ n: 3, k: 3, tag: 'Small' }, { n: 6, k: 4, tag: 'Medium' }, { n: 10, k: 5, tag: 'Large' }, { n: 8, k: 4, tag: 'Big' }];
     const T_ORDER = [0, 1, 3, 2];     // order in the picker: 3, 6, 8, 10
     const T_PREV = [   // sample marks for the menu preview: [row, col] lists + the winning line (first cell, last cell)
         { x: [[0,1],[0,2],[2,0]], o: [[0,0],[1,1],[2,2]], w: [[0,0],[2,2]] },
         { x: [[1,1],[2,1],[2,3],[3,3],[0,4],[4,4]], o: [[1,2],[2,2],[3,2],[4,2]], w: [[1,2],[4,2]] },
         { x: [[2,3],[3,4],[4,3],[5,4],[6,5],[1,1],[7,7],[3,6],[5,2],[8,3]], o: [[2,2],[3,3],[4,4],[5,5],[6,6]], w: [[2,2],[6,6]] },
-        { x: [[2,3],[3,4],[4,3],[5,4],[1,1],[6,5]], o: [[2,2],[3,3],[4,4],[5,5],[6,6]], w: [[2,2],[6,6]] }
+        { x: [[2,3],[3,4],[4,3],[5,4],[1,1]], o: [[2,2],[3,3],[4,4],[5,5]], w: [[2,2],[5,5]] }
     ];
 
     function tFrame(n) {
@@ -3385,7 +3406,7 @@ function sPerfect(c){var f=NOTES[Math.min(c-1,6)];sPlace(.6);tone(f,f,.32,'sine'
 function sCut(a){sPlace(.55);tone(280,85,.22,'sawtooth',.16);noise(.14,.26,650)}
 function sLevel(){[523.25,659.25,783.99,1046.5].forEach(function(f,i){tone(f,f,.22,'triangle',.3,.07*i)})}
 function sOver(){sPlace(1);[392,330,262,196].forEach(function(f,i){tone(f,f*.97,.3,'triangle',.3,.15*i+.05)});tone(110,45,.6,'sine',.5,.25)}
-function sClick(){tone(950,620,.05,'square',.07)}
+function sClick(){tone(950,620,.05,'triangle',.12)}
 function sStart(){tone(280,880,.22,'triangle',.22);tone(560,1320,.2,'sine',.12,.04)}
 function vb(p){
   if(!vib)return;
@@ -3656,6 +3677,7 @@ function onHide(){pause();rel();perfReset();try{if(AC)AC.suspend()}catch(e){}}
 ADD(document,'visibilitychange',function(){if(document.hidden)onHide();else{perfReset();last=performance.now()}});
 ADD(window,'pagehide',function(){save();onHide()});
 ADD(window,'pageshow',function(e){if(e.persisted){lw=0;audioResume();resize()}});
+ADD(SR,'click',function(e){if(e.target.closest&&e.target.closest('button')){audioInit();audioResume();sClick();vb(18)}},true);
 ADD(SR,'contextmenu',function(e){e.preventDefault()});
 API.stop0=function(){try{running=false;cancelAnimationFrame(rafId)}catch(e){}try{mode='dead'}catch(e){}try{clearTimeout(adT)}catch(e){}try{if(AC&&AC.state!=='closed')AC.close()}catch(e){}};
 lw=innerWidth;lh=innerHeight;resize();if(EMB)startGame();else setMode('menu');CFG.ready();
@@ -4938,7 +4960,7 @@ function act(a){
   else if(a==='resume'){resumeGame()}
   else if(a==='restart'){hide(ovPause);score=mode?ssc0:sc0;sfx.ui();startLevel(cfg?cfg.L:lvl)}
   else if(a==='retry'){hide(ovOver);score=mode?ssc0:sc0;sfx.ui();startLevel(mode?sG:(cfg?cfg.L:lvl))}
-  else if(a==='ad'){watchAd()}
+  else if(a==='ad'){sfx.ui();watchAd()}
   else if(a==='menu'){save();sfx.ui();toMenu()}
   else if(a==='back'){saveNow();sfx.ui();if(true)CFG.exit();else if(window.Android&&typeof window.Android.goHome==='function')window.Android.goHome();else if(st==='play'||st==='intro')pauseGame()}
   else if(a==='snd'){sndOn=!sndOn;store.set('snd',sndOn);sndIcons();if(sndOn)sfx.ui()}
@@ -5304,13 +5326,14 @@ requestAnimationFrame(waitStable);setTimeout(boot,1000);
         const host = document.createElement('div'); host.id = 'nsHost'; host.className = 'ns-pre'; host.kp = 1;      // kp: hideAll() must not remove it while it is being prepared
         const SR = host.attachShadow({ mode: 'open' }); const sh = gmSheet(g);
         if (sh && 'adoptedStyleSheets' in SR) SR.adoptedStyleSheets = [sh]; else { const s = document.createElement('style'); s.textContent = g.css; SR.appendChild(s); }
+        const gs = document.createElement('style'); gs.textContent = ':host([data-adwait]) #oAd,:host([data-adwait]) #bVideo{filter:grayscale(1);opacity:.6}'; SR.appendChild(gs);
         const holder = document.createElement('div'); holder.innerHTML = g.html; while (holder.firstChild) SR.appendChild(holder.firstChild);
         nsHost = host;
         const reveal = () => { if (rv || tk !== nsTok || nsHost !== host) return; rv = 1; hideAll(); host.kp = 0; host.className = 'ns-in'; };
         const CFG = { q: NX_LOW_END ? 0 : nsQ(), tier: NX_LOW_END ? 'min' : qTier, hs: { snd: hs.snd, vib: hs.vib }, noskins: !NX_SKINS, exit: nsExit, ad: nsAd,
             ready: () => requestAnimationFrame(() => requestAnimationFrame(() => { if (tk === nsTok) nxLoadHide(reveal); })) };
         nxLoadShow(0, reveal, 'ui');                                    // same smooth loading screen the other screens use (only shown when the phone is not instant)
-        document.body.appendChild(host);
+        document.body.appendChild(host); adSync();
         try { host.api = {}; g.make(SR, host, CFG, host.api); } catch (e) { nsKill(); nxLoadHide(); try { tToast('Could not start the game'); } catch (e2) { /* ignore */ } }
     }
     function nsExit() { setTimeout(() => { if (nsHost && !nsHost.kp) goHome(); }, 0); }       // the game's own back / home buttons (deferred: it is removed after its click handler has finished)
@@ -5319,6 +5342,8 @@ requestAnimationFrame(waitStable);setTimeout(boot,1000);
     window.NX_BACK = function () {
         try {
             if (document.getElementById('adOv')) { if (typeof adCancel === 'function') adCancel(); return true; }
+            const ov = document.getElementById('olOv'), vs = document.getElementById('olVs');
+            if (ov && (ov.style.display === 'flex' || vs.style.display === 'flex')) { olClose(); return true; }
             if (nsHost) { if (!nsHost.kp) nsExit(); return true; }
             const h = document.getElementById('mainHub');
             if (h && h.classList.contains('hidden')) { goHome(); return true; }
@@ -5406,7 +5431,7 @@ body.nx-lite #olVs .vdt{display:none}
 <div id="olMsg"></div></div></div>
 <div id="olVs"><button class="x" onclick="olClose()">X</button><div class="vrow"><div><svg viewBox="0 0 40 40"><path d="M10 10l20 20M30 10L10 30" stroke="#f2c95a" stroke-width="6" stroke-linecap="round" fill="none"/></svg><b>YOU</b></div><i>VS</i><div><span class="vq">?</span><svg class="vo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="none" stroke="#28d7ff" stroke-width="6"/></svg><b class="vfn">...</b></div></div><div class="vrd"><svg viewBox="0 0 200 200" fill="none" stroke="#1e5aa0" stroke-width="2"><circle cx="100" cy="100" r="37"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="95"/></svg><div class="vsw"><svg viewBox="0 0 200 200"><path d="M100 100L133 11A95 95 0 0 1 189 67Z" fill="#28d7ff" opacity=".28"/><path d="M100 100L189 67" stroke="#28d7ff" stroke-width="2.5"/></svg></div><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="15" fill="none" stroke="#28d7ff" stroke-width="7"/><g class="vdt" fill="#f2c95a"><circle cx="56" cy="75" r="4"/><circle cx="135" cy="148" r="4"/><circle cx="81" cy="160" r="4"/></g></svg></div></div>
 <script>
-// ===== Firebase config: अपनी values यहाँ डालें =====
+// ===== Firebase config =====
 const OL_CFG = {
   apiKey: "AIzaSyAM9EKG8NsJhHQqgDBsMhrVXmRim52H434",
   authDomain: "mini-tic-tac-toe-online.firebaseapp.com",
@@ -5422,7 +5447,7 @@ let ol = null, olUid = '', olDb = null, olJob = 0, olStarting = false;
 const $o = id => document.getElementById(id), olSay = t => { $o('olMsg').textContent = t; if (t && t !== '…') vsHide(); };
 let vsTimer = 0;
 function vsShow() { const v = $o('olVs'); v.classList.remove('got'); v.querySelector('.vfn').textContent = '...'; v.style.display = 'flex'; }
-function vsFound() { const v = $o('olVs'); if (v.style.display !== 'flex') vsShow(); v.classList.add('got'); v.querySelector('.vfn').textContent = 'FRIEND'; }
+function vsFound() { const v = $o('olVs'); if (v.style.display !== 'flex') vsShow(); v.classList.add('got'); v.querySelector('.vfn').textContent = 'FRIEND'; vib([50, 60, 90]); }
 function vsHide() { clearTimeout(vsTimer); $o('olVs').style.display = 'none'; }
 // who starts: the room code parity + round number, so both phones agree and it alternates
 const olHostStarts = (code, round) => (+code + round) % 2 === 1;
@@ -5438,17 +5463,21 @@ function olDrop() {                       // leave the current room / queue
 }
 function olScript(n) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-' + n + '-compat.js'; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.appendChild(s); }); }
 async function olReady() {
-    if (!OL_CFG.databaseURL) { olSay('Firebase config डालें'); return false; }
+    if (!OL_CFG.databaseURL) { olSay('Firebase config is missing'); return false; }
     try {
         if (!window.firebase) await olScript('app');
         if (!firebase.database) await olScript('database');
         if (!firebase.apps.length) firebase.initializeApp(OL_CFG);
         if (!firebase.auth) await olScript('auth');
         olDb = firebase.database();
-        try { olUid = (firebase.auth().currentUser || (await firebase.auth().signInAnonymously()).user).uid; }
-        catch (e) { console.error(e); olSay('Anonymous Sign-in चालू करें'); return false; }
+        try {
+            const au = firebase.auth(); let u = au.currentUser;
+            if (!u) { try { u = (await au.signInAnonymously()).user; } catch (e1) { await au.setPersistence(firebase.auth.Auth.Persistence.NONE); u = (await au.signInAnonymously()).user; } }
+            olUid = u.uid;
+        }
+        catch (e) { console.error(e); olSay('Sign-in failed. Please try again'); return false; }
         return true;
-    } catch (e) { olSay('Internet check करें'); return false; }
+    } catch (e) { olSay('Please check your internet'); return false; }
 }
 async function olNewRoom(job) {
     const even = olHostPick();
@@ -5469,7 +5498,7 @@ async function olCreate() {
         if (!await olReady() || job !== olJob) return;
         const o = await olNewRoom(job); if (!o || job !== olJob) return;
         ol = o; $o('olCode').textContent = o.code; olSay(''); olWatch();
-    } catch (e) { olSay('Error, दोबारा करें'); }
+    } catch (e) { olSay('Something went wrong. Try again'); }
 }
 async function olEnter(code, job) {       // join as O; false if room is missing / full / closed
     const ref = olDb.ref('rooms/' + code), s = await ref.once('value'), v = s.val();
@@ -5479,10 +5508,10 @@ async function olEnter(code, job) {       // join as O; false if room is missing
     ref.onDisconnect().update({ left: true }); ol = { ref, code, me: 'O' }; olWatch(); return true;
 }
 async function olJoin() {
-    const code = $o('olIn').value.trim(); if (!/^\d{6}$/.test(code)) return olSay('6 digit code डालें');
+    const code = $o('olIn').value.trim(); if (!/^\d{6}$/.test(code)) return olSay('Enter the 6 digit code');
     olDrop(); const job = olJob; olSay('…'); $o('olCode').textContent = '';
-    try { if (!await olReady() || job !== olJob) return; if (!await olEnter(code, job) && job === olJob) olSay('Room नहीं मिला'); }
-    catch (e) { olSay('Error, दोबारा करें'); }
+    try { if (!await olReady() || job !== olJob) return; if (!await olEnter(code, job) && job === olJob) olSay('Room not found'); }
+    catch (e) { olSay('Something went wrong. Try again'); }
 }
 async function olRandom() {
     olDrop(); const job = olJob; olSay(''); vsShow();
@@ -5499,8 +5528,8 @@ async function olRandom() {
             mine.ref.onDisconnect().cancel(); mine.ref.remove();
             if (await olEnter(other, job)) return;
         }
-        if (job === olJob) olSay('Error, दोबारा करें');
-    } catch (e) { olSay('Error, दोबारा करें'); }
+        if (job === olJob) olSay('Something went wrong. Try again');
+    } catch (e) { olSay('Something went wrong. Try again'); }
 }
 function olQueueKeep(o) {                 // re-enter the queue after the phone reconnects
     const c = olDb.ref('.info/connected');
@@ -5517,7 +5546,7 @@ function olWatch() {
     };
     o.ref.on('value', s => {
         const v = s.val(); if (ol !== o) return;
-        if (!v || v.left) { const playing = last; olDrop(); if (playing) { openTTTMenu(); olOpen(); } olSay(playing ? 'Opponent चला गया' : 'Room बंद हो गया'); return; }
+        if (!v || v.left) { const playing = last; olDrop(); if (playing) { openTTTMenu(); olOpen(); } olSay(playing ? 'Opponent left' : 'Room closed'); return; }
         if (!v.guest) return;
         if (o.q) { o.cn && o.cn(); o.q.onDisconnect().cancel(); o.q = null; }
         const first = !last; last = v;
@@ -5525,7 +5554,7 @@ function olWatch() {
             o.ref.onDisconnect().update({ left: true });
             vsFound(); vsTimer = setTimeout(() => { if (ol !== o) return; live = true; vsHide(); sync(); }, 2500);
         } else if (live) sync();
-    }, () => olSay('Database rules check करें'));
+    }, () => olSay('Server error. Try again'));
 }
 function olScore() {
     let el = $o('olSc'); const g = $o('tttActive'); if (!g || !ol) return;
@@ -5573,7 +5602,7 @@ function olStart(size, round) {
 <script>
 // ===== offline support (new code only) =====
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-(() => { const ready = window.olReady; window.olReady = async () => { if (navigator.onLine === false) { olSay('Internet चालू करें'); return false; } return ready(); }; })();
+(() => { const ready = window.olReady; window.olReady = async () => { if (navigator.onLine === false) { olSay('Please turn on the internet'); return false; } return ready(); }; })();
 // no need to close or reopen: when the internet comes back, the pressed online option continues by itself
 (() => {
     let wait = null;
@@ -5588,6 +5617,9 @@ body.nx-lite *,body.nx-lite *::before,body.nx-lite *::after{animation-duration:.
 body.nx-lite .ad-bar i{transition-duration:3s!important}
 .set-ov,.set-ov.ov-in>*,.bs-card svg.in-r,.bs-card svg.in-l,.bs-name.in,#skShop.lx-in,#tttLv.lx-in{animation:none!important}
 #dfPick,#dfPick .df-card,.tm-md,.nx-rb,.bs-arrow,.bk-btn,.dl-go,.set-x{transition:none!important}
+#tttActive .t-frame{will-change:transform;transform:translateZ(0);backface-visibility:hidden}
+#tttActive .t-board{contain:layout style}
+body.ad-wait .adg,body.ad-wait .ad-pill,body.ad-wait #spAd,body.ad-wait #winVideo{filter:grayscale(1)!important;opacity:.6}
 </style>
 
 </body>
